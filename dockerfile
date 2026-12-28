@@ -4,11 +4,11 @@ WORKDIR /workspace
 
 # Download dependencies first for better layer caching
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
+
 
 # Copy source code and package into a WAR
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN mvn clean package 
 
 # Stage 2: Deploy to Tomcat 9.0
 FROM tomcat:9.0
